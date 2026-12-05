@@ -1,0 +1,137 @@
+/* ============================================================
+   COLORI: cambia questi valori per adattare l'app al tuo locale
+   ============================================================ */
+:root{
+  --primario:#5b1a28;      /* colore principale (bordeaux) */
+  --primario-2:#7a2638;
+  --accento:#e3a33b;       /* colore dei punti / premi (oro) */
+  --sfondo:#faf8f5;
+  --carta:#ffffff;
+  --testo:#1f1a17;
+  --grigio:#6f6660;
+  --bordo:#e7e1da;
+  --ok:#2f7d4f;
+  --errore:#b3261e;
+  --raggio:14px;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sfondo);color:var(--testo);font:16px/1.5 Inter,system-ui,sans-serif;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.brand{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(28px,7vw,40px);text-wrap:balance}
+h2{font-size:26px}
+h3{font-size:19px;margin-top:24px}
+.card h3:first-child{margin-top:0}
+a{color:var(--primario-2)}
+[hidden]{display:none!important}
+
+/* Barra in alto */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:var(--primario);color:#fff}
+.brand{font-size:21px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{background:var(--accento);color:#2a1a05;border:0;border-radius:99px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+
+main{max-width:640px;margin:0 auto;padding:20px 16px}
+.center{text-align:center;padding:40px 0}
+.muted{color:var(--grigio)}
+.small{font-size:14px}
+
+/* Schede e moduli */
+.card{background:var(--carta);border:1px solid var(--bordo);border-radius:var(--raggio);padding:18px;margin-bottom:16px}
+.notice{border-color:var(--accento);background:#fff8ea}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:14px}
+.lbl{font-weight:500;font-size:15px;margin-bottom:8px}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:16px Inter,sans-serif;padding:11px 12px;
+  border:1px solid var(--bordo);border-radius:10px;background:#fff;color:var(--testo)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accento) 60%,transparent);outline-offset:1px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;margin:0;flex:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.row>*{flex:1 1 140px;margin:0}
+
+.btn{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--primario);color:#fff;
+  font:600 16px Inter,sans-serif;cursor:pointer;padding:10px 16px}
+.btn:hover{background:var(--primario-2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.small{min-height:44px;width:auto;flex:0 0 auto;font-size:15px}
+.btn.ghost{background:transparent;color:var(--primario);border:1px solid var(--bordo)}
+.link{background:none;border:0;color:var(--primario-2);font:500 15px Inter,sans-serif;margin-top:12px;cursor:pointer;padding:8px 0}
+
+/* Selettore a schede */
+.seg{display:flex;background:#f0ebe5;border-radius:12px;padding:4px;margin-bottom:18px;gap:4px}
+.seg button{flex:1;border:0;background:none;padding:10px 8px;border-radius:9px;font:600 15px Inter,sans-serif;color:var(--grigio);cursor:pointer;min-height:42px}
+.seg button.on{background:#fff;color:var(--testo);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg.wrap{flex-wrap:wrap}
+.seg.wrap button{flex:1 1 auto}
+
+.hero{background:var(--primario);color:#fff;border-radius:var(--raggio);padding:28px 22px;margin-bottom:16px;
+  background-image:radial-gradient(circle at 90% 10%,rgba(227,163,59,.35),transparent 45%)}
+.hero p{margin:0;opacity:.9}
+
+/* Orari */
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:16px}
+.slot{min-height:52px;border:1px solid var(--bordo);background:#fff;border-radius:10px;font:600 16px Inter,sans-serif;cursor:pointer;color:var(--testo)}
+.slot small{display:block;font-size:12px;font-weight:500;color:var(--grigio)}
+.slot.on{background:var(--primario);color:#fff;border-color:var(--primario)}
+.slot.on small{color:#fff}
+.slot:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+
+/* Elenchi */
+.list{display:grid;gap:10px}
+.item{background:var(--carta);border:1px solid var(--bordo);border-radius:12px;padding:14px 16px}
+.item .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.item b{font-size:16px}
+.item .meta{color:var(--grigio);font-size:14px;margin-top:2px}
+.item .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.item .acts button{flex:1 1 auto;min-height:42px;border-radius:10px;border:1px solid var(--bordo);background:#fff;font:600 14px Inter,sans-serif;cursor:pointer;padding:0 12px}
+.item .acts .pos{background:var(--ok);border-color:var(--ok);color:#fff}
+.item .acts .neg{color:var(--errore)}
+.badge{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#efe9e3;white-space:nowrap}
+.badge.in_attesa,.badge.da_ritirare{background:#fff1d6;color:#7a4e00}
+.badge.confermata,.badge.consegnato,.badge.completata{background:#dff1e6;color:#1f5e3a}
+.badge.rifiutata,.badge.annullata,.badge.annullato{background:#f6e0de;color:#8a1d16}
+.plus{color:var(--ok);font-weight:700;white-space:nowrap}
+.minus{color:var(--errore);font-weight:700;white-space:nowrap}
+.empty{color:var(--grigio);font-size:15px;padding:14px;border:1px dashed var(--bordo);border-radius:12px;text-align:center}
+
+/* Carta fedeltà */
+.loyalty{background:linear-gradient(140deg,var(--primario),#2c0b13);color:#fff;border-radius:20px;padding:22px;margin-bottom:16px;text-align:center;
+  box-shadow:0 12px 30px -12px rgba(91,26,40,.6)}
+.lhead{display:flex;justify-content:space-between;font-size:13px;opacity:.85;gap:8px}
+.lpoints{font:600 clamp(48px,14vw,64px)/1 Fraunces,serif;color:var(--accento);margin:18px 0 4px}
+.lpoints small{display:block;font:500 15px Inter,sans-serif;color:#fff;opacity:.8;margin-top:6px}
+.lname{font-weight:600;margin-bottom:14px}
+.qrwrap{background:#fff;color:var(--testo);border-radius:14px;padding:14px;display:inline-block}
+#qr img,#qr canvas{display:block;margin:0 auto}
+.lcode{font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.12em;margin-top:8px}
+.loyalty .small{opacity:.85;margin:14px 0 0}
+.how{margin:0;padding-left:20px}
+.how li{margin-bottom:6px}
+
+/* Premi */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.rw{background:var(--carta);border:1px solid var(--bordo);border-radius:var(--raggio);padding:16px;display:flex;flex-direction:column;gap:6px}
+.rw .cost{font:600 22px Fraunces,serif;color:var(--primario)}
+.rw .desc{color:var(--grigio);font-size:14px;flex:1}
+.rw .stock{font-size:13px;color:var(--grigio)}
+.rw .bar{height:6px;background:#efe9e3;border-radius:9px;overflow:hidden}
+.rw .bar i{display:block;height:100%;background:var(--accento)}
+.rw .btn{min-height:44px;font-size:15px;margin-top:6px}
+
+/* Barra in basso */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:#fff;border-top:1px solid var(--bordo);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bottom button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font:600 12px Inter,sans-serif;color:var(--grigio);padding:6px 0;min-height:52px;cursor:pointer}
+.bottom svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottom button.on{color:var(--primario)}
+
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;
+  background:var(--testo);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;max-width:min(92vw,480px);
+  transition:.25s;pointer-events:none;z-index:10;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:var(--errore)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
