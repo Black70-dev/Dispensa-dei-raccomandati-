@@ -1,0 +1,19 @@
+{
+  "name": "La Dispensa dei Raccomandati",
+  "short_name": "La Dispensa",
+  "description": "Prenota il tuo tavolo e raccogli punti per i nostri premi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#5b1a28",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
